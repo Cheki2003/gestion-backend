@@ -1,0 +1,1 @@
+package pe.edu.gestion.kafkaadmin;import org.springframework.boot.*;import org.springframework.boot.autoconfigure.*;@SpringBootApplication public class KafkaAdminApplication{public static void main(String[]a){SpringApplication.run(KafkaAdminApplication.class,a);}}

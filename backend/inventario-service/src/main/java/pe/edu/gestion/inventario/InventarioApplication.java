@@ -1,0 +1,1 @@
+package pe.edu.gestion.inventario;import org.springframework.boot.*;import org.springframework.boot.autoconfigure.*;@SpringBootApplication(scanBasePackages="pe.edu.gestion") public class InventarioApplication{public static void main(String[]a){SpringApplication.run(InventarioApplication.class,a);}}

@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: rabbit-admin-service
+  rabbitmq:
+    addresses: ${RABBIT_ADDRESSES:localhost:5672}
+    username: ${RABBIT_USER:gestion}
+    password: ${RABBIT_PASSWORD:gestion_dev}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:http://localhost:8081/realms/gestion}
+          jwk-set-uri: ${JWT_JWK_SET_URI:http://localhost:8081/realms/gestion/protocol/openid-connect/certs}
+server:
+  port: 8085

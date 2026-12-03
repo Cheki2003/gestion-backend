@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:http://localhost:8081/realms/gestion}
+          jwk-set-uri: ${JWT_JWK_SET_URI:http://localhost:8081/realms/gestion/protocol/openid-connect/certs}
+  cloud:
+    gateway:
+      routes:
+      - id: pedidos
+        uri: ${PEDIDO_URL:http://localhost:8082}
+        predicates: [ Path=/api/pedidos/** ]
+      - id: kafka-admin
+        uri: ${KAFKA_ADMIN_URL:http://localhost:8084}
+        predicates: [ Path=/admin/kafka/** ]
+      - id: rabbit-admin
+        uri: ${RABBIT_ADMIN_URL:http://localhost:8085}
+        predicates: [ Path=/admin/rabbit/** ]
+server:
+  port: 8080

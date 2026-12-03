@@ -1,0 +1,8 @@
+package pe.edu.gestion.pedido;
+import pe.edu.gestion.common.*;import org.apache.kafka.clients.admin.NewTopic;import org.springframework.context.annotation.*;import org.springframework.kafka.config.TopicBuilder;import org.springframework.kafka.core.*;import org.springframework.kafka.support.serializer.JsonSerializer;import org.springframework.kafka.support.serializer.JsonDeserializer;import org.springframework.kafka.annotation.EnableKafka;import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;import org.springframework.kafka.core.ConsumerFactory;import java.util.*;
+@Configuration @EnableKafka public class KafkaConfig {
+ @Bean NewTopic pedidosTopic(){return TopicBuilder.name("gestion.pedidos").partitions(3).replicas(3).config("retention.ms","604800000").config("cleanup.policy","delete").build();}
+ @Bean NewTopic estadosTopic(){return TopicBuilder.name("gestion.estados").partitions(3).replicas(3).config("retention.ms","604800000").config("cleanup.policy","delete").build();}
+ @Bean ProducerFactory<String,PedidoEvent> pedidoProducerFactory(org.springframework.core.env.Environment e){Map<String,Object> p=new HashMap<>();p.put("bootstrap.servers",e.getProperty("spring.kafka.bootstrap-servers","localhost:9092"));p.put("key.serializer","org.apache.kafka.common.serialization.StringSerializer");p.put("value.serializer",JsonSerializer.class);p.put("acks","all");p.put("enable.idempotence",true);return new DefaultKafkaProducerFactory<>(p);}
+ @Bean KafkaTemplate<String,PedidoEvent> pedidoKafkaTemplate(ProducerFactory<String,PedidoEvent> f){return new KafkaTemplate<>(f);}
+}
